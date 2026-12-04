@@ -10,7 +10,7 @@ import pandas as pd
 import numpy as np
 import io
 
-from flask import escape
+from markupsafe import escape
 from jsonschema import validate
 from confluent_kafka import Producer
 
