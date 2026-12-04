@@ -114,7 +114,7 @@ def get_event_records(event_cfg):
         np.nan).replace([np.nan], [None])
 
     # if this is true then there are duplicates for this set (log warning that only the first is kept)
-    if df.duplicated(subset=event_cfg['pk']).agg(max):
+    if df.duplicated(subset=event_cfg['pk']).any():
         logging.warning("Duplicate records in " + event_cfg['asset_name'])
         # keeps only the first unique row for each group.
         df = df.groupby(event_cfg['pk']).head(1)
